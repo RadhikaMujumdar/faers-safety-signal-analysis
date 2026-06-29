@@ -1,0 +1,110 @@
+# FDA FAERS Adverse Event Safety Signal Analysis
+
+**Portfolio project — Radhika Mujumdar**  
+Pharmacovigilance analysis of FDA FAERS-style adverse event data using PRR methodology, SQL, and Python.
+
+---
+
+## Overview
+
+| Item | Detail |
+|---|---|
+| Dataset | Synthetic FDA FAERS-style adverse event reports (2,000 records) |
+| Structure | Mirrors real FDA FAERS data (fda.gov/drugs/surveillance/faers) |
+| Tools | Python, SQLite, Pandas, Matplotlib, Seaborn |
+| Skills demonstrated | Pharmacovigilance, PRR signal detection, SQL stratification, data visualization |
+
+> **Note:** Synthetically generated for portfolio purposes. No real patient data is used.
+
+---
+
+## Key Findings
+
+- **Oncology** had the highest serious AE rate at **~51%** — significantly above all other drug classes
+- **Pneumonitis safety signal detected** in all oncology drugs (PRR range **4.9–11.8**), all exceeding the signal threshold of PRR > 2.0
+- **75+ age group** showed the highest serious AE vulnerability across both sexes
+- Serious AE rates remained consistently elevated in oncology drugs across all three reporting years (2021–2023)
+
+---
+
+## PRR Methodology
+
+The **Proportional Reporting Ratio (PRR)** is a standard pharmacovigilance disproportionality measure used to detect safety signals in spontaneous reporting databases such as FDA FAERS.
+
+**Formula:**
+
+```
+PRR = [a / (a + b)] / [c / (c + d)]
+
+Where:
+  a = reports of target AE with drug of interest
+  b = reports of other AEs with drug of interest
+  c = reports of target AE with all other drugs
+  d = reports of other AEs with all other drugs
+```
+
+**Signal threshold:** PRR ≥ 2.0 with ≥ 3 reports is considered a potential safety signal.
+
+---
+
+## Project Structure
+
+```
+faers-safety-signal-analysis/
+├── data/
+│   ├── generate_faers_data.py    # Generates synthetic SQLite database
+│   └── faers.db                  # Auto-generated — not committed to Git
+├── sql/
+│   └── faers_queries.sql         # All 6 SQL queries with comments and insights
+├── outputs/
+│   └── faers_dashboard.png       # 4-panel Matplotlib/Seaborn dashboard
+├── analysis.py                   # Main analysis script (SQL + PRR + dashboard)
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## How to Run
+
+**1. Clone and install**
+```bash
+git clone https://github.com/RadhikaMujumdar/faers-safety-signal-analysis.git
+cd faers-safety-signal-analysis
+pip install -r requirements.txt
+```
+
+**2. Generate the database**
+```bash
+python data/generate_faers_data.py
+```
+
+**3. Run the analysis and build the dashboard**
+```bash
+python analysis.py
+```
+
+---
+
+## SQL Queries Covered
+
+| # | Query | Insight |
+|---|---|---|
+| 1 | Serious AE rate by drug class | Oncology highest at ~51% |
+| 2 | AE frequency by System Organ Class | Pneumonitis concentrated in Respiratory SOC |
+| 3 | Serious AE rate by age group and sex | 75+ most vulnerable across both sexes |
+| 4 | Year-over-year trends by drug class | Oncology consistently highest 2021–2023 |
+| 5 | Pneumonitis reports by drug (PRR input) | Oncology drugs PRR range 4.9–11.8 |
+| 6 | Oncology drug safety profile summary | Drug-level breakdown of serious AEs |
+
+---
+
+## Dashboard
+
+![FAERS Safety Signal Dashboard](outputs/faers_dashboard.png)
+
+---
+
+## About
+
+Built to demonstrate pharmacovigilance and healthcare data analysis skills: synthetic FAERS data generation → SQL stratification → PRR disproportionality analysis → safety signal detection → dashboard visualization. Dataset mirrors real FDA FAERS structure and analytical methodology used in post-market drug safety surveillance.

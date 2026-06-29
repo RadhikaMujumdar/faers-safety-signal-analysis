@@ -21,7 +21,7 @@ Pharmacovigilance analysis of FDA FAERS-style adverse event data using PRR metho
 ## Key Findings
 
 - **Oncology** had the highest serious AE rate at **~51%** — significantly above all other drug classes
-- **Pneumonitis safety signal detected** in all oncology drugs (PRR range **1.6–2.9**), with top drugs exceeding the signal threshold of PRR > 2.0
+- **Pneumonitis safety signal detected** in oncology drug class (PRR range **1.6–2.9**); 3 of 4 oncology drugs exceeded the signal threshold of PRR ≥ 2.0
 - **75+ age group** showed the highest serious AE vulnerability across both sexes
 - Serious AE rates remained consistently elevated in oncology drugs across all three reporting years (2021–2023)
 

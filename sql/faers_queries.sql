@@ -50,8 +50,8 @@ ORDER BY total_reports DESC;
 -- ----------------------------------------------------------------
 -- QUERY 3: Serious AE Rate Stratified by Age Group and Sex
 -- Purpose : Identify demographic vulnerability patterns
--- Insight : 75+ age group showed highest serious AE rate;
---           rates increased consistently with age across both sexes
+-- Insight : 45-64 age group had the highest serious AE rate for both sexes;
+--           differences were small, with no consistent age trend
 -- ----------------------------------------------------------------
 SELECT
     age_group,

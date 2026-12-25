@@ -273,15 +273,15 @@ print(f"""
 2. PNEUMONITIS SAFETY SIGNAL (PRR)
    Strongest signal: {top_prr['drug_name']} (PRR = {top_prr['PRR']})
    Oncology PRR range: {onc_prr['PRR'].min():.1f} – {onc_prr['PRR'].max():.1f}
-   → All oncology drugs exceed PRR threshold of 2.0 (signal detected)
+   → {(onc_prr['PRR'] >= 2.0).sum()} of {len(onc_prr)} oncology drugs meet the PRR threshold of 2.0
 
 3. ONCOLOGY SERIOUS AE RATE
    {onc_rate}% of oncology AE reports classified as serious
-   → Significantly higher than other drug classes
+   → Well above other drug classes
 
 4. AGE AND SEX PATTERNS
-   Serious AE rates increase with age across both sexes
-   → 75+ age group shows highest vulnerability
+   Highest serious AE rate in the 45-64 group for both sexes
+   → Differences are small, with no consistent age trend
 """)
 
 print("=" * 60)
